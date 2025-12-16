@@ -62,3 +62,31 @@ export const loginUser = async (userLoginRequest) => {
 
     return { user, token };
 }
+
+export const protect = async (req, res, next) => {
+    
+    //Extract Token from Request Object
+    const authHeader = req.headers.authorization;
+
+    if(!authHeader){
+         return next(new Error("You are not logged in, please log in!"));
+    }
+   
+    const token = authHeader;
+
+    //Verify Token
+    const decoded = await jwt.verify(token, authConfig.jwt.secret);
+
+    //Check if user still exists
+    const currentUser = await User.findById(decoded.id);
+    if (!currentUser) {
+        return next(new Error("The user belonging to this token does no longer exist."));
+    }
+
+    req.currentUser = {
+        userId: decoded.id,
+        token: token
+    }
+
+    next();
+}
