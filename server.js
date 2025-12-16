@@ -3,6 +3,7 @@ import mongoDB from './src/config/db/mongo-db.js';
 
 import authRouter from './src/feature_auth/controllers/auth-controller.js';
 import friendRouter from './src/feature_friend/controllers/friend-controller.js';
+import groupRouter from './src/feature_group/controllers/group-controller.js';
 
 import {protect} from './src/feature_auth/services/auth-service.js';
 
@@ -16,6 +17,7 @@ mongoDB();
 app.use(protect);
 
 app.use("/api/friend", friendRouter);
+app.use("/api/group", groupRouter);
 
 app.get('/healthCheck', (req, res) => {
     return res.send('Okkay');
